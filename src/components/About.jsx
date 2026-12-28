@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useInView } from "motion/react";
+import profile from "../assets/profile.jpg";
 
 const stats = [
   { value: 20, label: "Projects" },
@@ -28,17 +29,41 @@ export default function About() {
   return (
     <section id="about" className="mx-auto grid max-w-[1140px] items-center gap-6 px-6 py-20 md:grid-cols-2">
       <motion.div
-        initial={{ opacity: 0, x: -40 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        className="relative flex aspect-square w-full max-w-md flex-col items-center justify-center rounded-3xl border border-white/10 bg-gradient-to-br from-accent/20 to-transparent"
-      >
-        <span className="text-8xl font-bold">PY</span>
-        <span className="mt-2 text-muted">Front-End Developer</span>
-        <span className="absolute -bottom-4 -right-2 rounded-xl border border-white/10 bg-bg px-4 py-3 font-mono text-sm">
-          $ npm run build ✓
-        </span>
-      </motion.div>
+  initial={{ opacity: 0, x: -40 }}
+  whileInView={{ opacity: 1, x: 0 }}
+  viewport={{ once: true }}
+  className="relative flex aspect-square w-full max-w-md flex-col items-center justify-center rounded-3xl border border-white/10 bg-gradient-to-br from-accent/20 to-transparent p-8"
+>
+  {/* Profile Image */}
+  <motion.div
+    initial={{ opacity: 0, scale: 0.8 }}
+    whileInView={{ opacity: 1, scale: 1 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.6 }}
+    className="h-48 w-48 overflow-hidden rounded-full border-4 border-accent/30 shadow-xl"
+  >
+    <img
+      src={profile}
+      alt="Pankaj Yadav"
+      className="h-full w-full object-cover object-top"
+    />
+  </motion.div>
+
+  {/* Initials */}
+  <h3 className="mt-6 text-4xl font-bold tracking-tight">
+    Pankaj Yadav
+  </h3>
+
+  {/* Designation */}
+  <span className="mt-2 text-sm tracking-wide text-muted">
+    WordPress Developer & Web Designer
+  </span>
+
+  {/* Floating Badge */}
+  <span className="absolute -bottom-4 -right-2 rounded-xl border border-white/10 bg-bg px-4 py-3 font-mono text-sm shadow-lg">
+    14+ Years Experience 
+  </span>
+</motion.div>
 
       <div>
         <p className="text-accent uppercase text-xs font-bold">About me</p>

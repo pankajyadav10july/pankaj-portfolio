@@ -42,13 +42,20 @@ export default function Projects() {
             className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition-colors hover:border-accent/50"
           >
             <div className="aspect-[16/10] overflow-hidden">
-              <img
-                src={p.image}
-                alt={`${p.title} preview`}
-                loading="lazy"
-                className="h-full w-full object-cover object-left transition duration-500 group-hover:scale-105"
-              />
-            </div>
+  <a
+    href={p.link}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`Visit ${p.title} website`}
+  >
+    <img
+      src={p.image}
+      alt={`${p.title} preview`}
+      loading="lazy"
+      className="h-full w-full object-cover object-left transition duration-500 group-hover:scale-105"
+    />
+  </a>
+</div>
 
             <div className="flex flex-1 flex-col p-6">
               <p className="font-mono text-xs text-accent">{p.type}</p>
@@ -61,9 +68,38 @@ export default function Projects() {
                 ))}
               </ul>
 
-              <a href={p.link} target="_blank" rel="noopener noreferrer" className="mt-auto pt-6 text-sm font-medium hover:text-accent">
-                View project
-              </a>
+              <a
+  href={p.link}
+  target="_blank"
+  rel="noopener noreferrer"
+  className="mt-auto pt-6 inline-flex items-center gap-1 text-sm font-semibold text-accent transition-all duration-300 hover:gap-3 group/link"
+>
+  <span className="relative">
+    View Project
+    <span className="absolute -bottom-1 left-0 h-px w-0 bg-current transition-all duration-300 group-hover/link:w-full" />
+  </span>
+
+  <motion.span
+    className="inline-flex"
+    whileHover={{ x: 3, y: -3 }}
+    transition={{ type: "spring", stiffness: 300, damping: 15 }}
+  >
+    <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  strokeWidth="2"
+  strokeLinecap="round"
+  strokeLinejoin="round"
+>
+  <path d="M7 17 17 7" />
+  <path d="M7 7h10v10" />
+</svg>
+  </motion.span>
+</a>
             </div>
           </motion.article>
         ))}

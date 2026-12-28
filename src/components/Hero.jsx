@@ -54,7 +54,7 @@ export default function Hero() {
         >
           <Float className="left-[8%] top-[28%]">14+ years exp.</Float>
           <Float className="right-[8%] top-[35%]">100+ projects</Float>
-          <Float className="bottom-[14%] left-[12%]">$ npm run build ✓</Float>
+          <Float className="bottom-[14%] left-[12%]">Code. Create. Innovate.</Float>
 
           <motion.p {...rise(0)} className="flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm">
             <span className="h-2 w-2 animate-pulse rounded-full bg-green-400" />
