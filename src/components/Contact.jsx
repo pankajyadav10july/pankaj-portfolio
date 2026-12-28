@@ -2,8 +2,8 @@ import { motion } from "motion/react";
 import { Mail, Phone } from "lucide-react";
 
 // Replace with your own details
-const email = "you@example.com";
-const phone = "+91 00000 00000";
+const email = "pankaj1986yadav@gmail.com";
+const phone = "+91 8950510666";
 
 const items = [
   { label: "Email", value: email, href: `mailto:${email}`, Icon: Mail },
