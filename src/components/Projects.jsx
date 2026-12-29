@@ -55,7 +55,7 @@ export default function Projects() {
       src={p.image}
       alt={`${p.title} preview`}
       loading="lazy"
-      className="h-full w-full object-cover object-left transition duration-700 group-hover:scale-110 group-hover:blur-[2px]"
+      className="h-full w-full object-cover object-left transition duration-700 group-hover:scale-110 group-hover:blur-[2px] [@media(hover:none)]:blur-[1px]"
     />
 
     <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-300 group-hover:bg-black/60 group-focus-within:bg-black/60">

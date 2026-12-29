@@ -174,7 +174,7 @@ export default function Dock() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 20, scale: 0.85 }}
               transition={{ duration: 0.3, ease: "easeOut" }}
-              className="mb-4 grid grid-cols-4 gap-3"
+              className="mb-4 grid grid-cols-4 gap-x-5 gap-y-4 rounded-3xl border border-white/10 bg-bg/95 p-5 shadow-2xl backdrop-blur-xl"
             >
               {mobileItems.map(({ label, id, Icon, action }, index) => (
                 <motion.div
