@@ -72,11 +72,25 @@ body { background: var(--color-bg); color: var(--color-text); }
 .beam { position: absolute; animation: linear infinite backwards; }
 
 .beam-v {
+  position: absolute;
+  top: -60px;
   width: 1px;
   height: 60px;
-  opacity: 0.2;
+  opacity: 0.4;
   background: linear-gradient(transparent, var(--color-accent));
-  animation-name: beam-down;
+  animation-name: beam-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode: backwards;
+}
+
+@keyframes beam-fall {
+  from { top: -60px; }
+  to { top: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beam-v { display: none; }
 }
 
 .beam-h {
