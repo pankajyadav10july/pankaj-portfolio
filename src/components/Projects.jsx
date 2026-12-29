@@ -24,14 +24,14 @@ const projects = [
 
 export default function Projects() {
   return (
-    <section id="projects" className="mx-auto max-w-7xl px-6 py-20">
+    <section id="projects" className="mx-auto max-w-7xl px-6 pt-0 py-12 md:py-20">
       <header className="text-center">
         <p className="text-accent uppercase text-xs font-bold">Selected work</p>
         <h2 className="mt-3 text-4xl font-bold md:text-5xl">Featured projects</h2>
         <p className="mx-auto mt-4 max-w-xl text-muted">A few things I have designed and built.</p>
       </header>
 
-      <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 md:mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((p, i) => (
           <motion.article
             key={p.title}

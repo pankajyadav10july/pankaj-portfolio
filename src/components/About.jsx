@@ -27,7 +27,7 @@ function Counter({ value }) {
 
 export default function About() {
   return (
-    <section id="about" className="mx-auto grid max-w-[1140px] items-center gap-6 px-6 py-20 md:grid-cols-2">
+    <section id="about" className="mx-auto grid max-w-[1140px] items-center gap-6 px-6 py-12 md:py-20 md:grid-cols-2">
       <motion.div
   initial={{ opacity: 0, x: -40 }}
   whileInView={{ opacity: 1, x: 0 }}
@@ -50,12 +50,12 @@ export default function About() {
   </motion.div>
 
   {/* Initials */}
-  <h3 className="mt-6 text-4xl font-bold tracking-tight">
+  <h3 className="mt-6 text-3xl md:text-4xl font-bold tracking-tight">
     Pankaj Yadav
   </h3>
 
   {/* Designation */}
-  <span className="mt-2 text-sm tracking-wide text-muted">
+  <span className="mt-2 text-sm tracking-wide text-muted text-center">
     WordPress Developer & Web Designer
   </span>
 

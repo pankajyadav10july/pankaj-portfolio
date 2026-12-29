@@ -52,7 +52,7 @@ export default function Hero() {
 
         <motion.div
           style={{ opacity, scale, y }}
-          className="relative flex flex-1 flex-col items-center justify-center px-6 pt-24 text-center"
+          className="relative flex flex-1 flex-col items-center justify-center px-6 text-center pt-12 md:pt-24"
         >
           <Float className="left-[8%] top-[28%]">14+ years exp.</Float>
           <Float className="right-[8%] top-[35%]">100+ projects</Float>

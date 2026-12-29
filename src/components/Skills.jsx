@@ -103,13 +103,13 @@ const cards = [
 export default function Skills() {
   return (
     <MotionConfig reducedMotion="user">
-    <section id="skills" className="mx-auto max-w-7xl px-6 py-20">
+    <section id="skills" className="mx-auto max-w-7xl px-6 py-12 md:py-20 pt-0">
       <header className="text-center">
         <p className="text-accent uppercase text-xs font-bold">What I do</p>
         <h2 className="mt-3 text-4xl font-bold md:text-5xl">Skills and expertise</h2>
       </header>
 
-      <div className="mt-16 grid auto-rows-fr gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 md:mt-16 grid auto-rows-fr gap-5 md:grid-cols-2 lg:grid-cols-3">
         {cards.map(({ title, text, Icon, Preview }, i) => (
           <motion.article
             key={title}

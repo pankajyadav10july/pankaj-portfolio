@@ -12,14 +12,14 @@ const items = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="mx-auto max-w-4xl px-6 py-20 text-center">
-      <p className="font-mono text-sm text-accent">Get in touch</p>
+    <section id="contact" className="mx-auto max-w-4xl px-6 pt-0 py-12 md:py-20 text-center">
+      <p className="text-accent uppercase text-xs font-bold">Get in touch</p>
       <h2 className="mt-3 text-4xl font-bold md:text-5xl">Let's work together</h2>
       <p className="mx-auto mt-4 max-w-xl text-muted">
         I'm open to new projects and ideas. Send me an email or give me a call.
       </p>
 
-      <div className="mt-12 grid gap-5 sm:grid-cols-2">
+      <div className="mt-8 md:mt-12 grid gap-5 sm:grid-cols-2">
         {items.map(({ label, value, href, Icon }) => (
           <motion.a
             key={label}

@@ -17,7 +17,7 @@ export default function Experience() {
   });
 
   return (
-    <section id="experience" className="mx-auto max-w-5xl px-6 py-20">
+    <section id="experience" className="mx-auto max-w-5xl px-6 pt-0 py-12 md:py-20">
       <header className="text-center">
         <p className="text-accent uppercase text-xs font-bold">Career path</p>
         <h2 className="mt-3 text-4xl font-bold md:text-5xl">Work experience</h2>
