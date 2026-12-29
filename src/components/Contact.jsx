@@ -40,7 +40,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="mx-auto max-w-6xl px-6 py-20 text-center">
+    <section id="contact" className="mx-auto max-w-6xl px-6 py-12 pt-0 md:py-20 text-center">
       <p className="text-accent uppercase text-xs font-bold">Get in touch</p>
       <h2 className="mt-3 text-4xl font-bold md:text-5xl">Let's work together</h2>
       <p className="mx-auto mt-4 max-w-xl text-muted">
@@ -80,7 +80,7 @@ export default function Contact() {
               </span>
               <span className="mt-5 text-xs font-bold uppercase tracking-widest text-muted">{label}</span>
               <span className="mt-2 break-all text-base font-semibold">{value}</span>
-              <span className="mt-6 flex items-center gap-1 rounded-full bg-accent px-5 py-2 text-sm font-semibold text-bg">
+              <span className="mt-6 flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-5 py-2 text-sm font-semibold text-muted transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-bg">
                 {action} <ArrowUpRight size={16} />
               </span>
             </a>

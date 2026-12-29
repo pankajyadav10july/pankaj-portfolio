@@ -124,7 +124,7 @@ export default function Skills() {
             <div className="flex h-40 items-center justify-center overflow-hidden rounded-xl border border-white/5 bg-white/[0.02] p-4">
               <Preview />
             </div>
-            <Icon className="mt-4 h-5 w-5 text-accent transition-transform duration-300 group-hover:rotate-12 group-hover:scale-125" />
+            <Icon className="mt-4 h-6 w-6 text-muted transition-transform duration-300 group-hover:rotate-12 group-hover:scale-125" />
             <h3 className="mt-3 text-lg font-semibold">{title}</h3>
             <p className="mt-2 text-sm text-muted">{text}</p>
           </motion.article>

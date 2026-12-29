@@ -59,7 +59,7 @@ export default function Projects() {
     />
 
     <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-300 group-hover:bg-black/60 group-focus-within:bg-black/60">
-      <span className="flex translate-y-6 items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-bg opacity-0 shadow-xl transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
+      <span className="flex translate-y-6 items-center gap-1 rounded-full bg-accent px-3 py-1.5 text-xs font-semibold text-bg opacity-0 shadow-xl transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 sm:gap-2 sm:px-6 sm:py-3 sm:text-sm [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
         View Project
         <span aria-hidden="true" className="transition-transform duration-300 group-hover:rotate-45">↗</span>
       </span>
