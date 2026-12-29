@@ -19,7 +19,7 @@ const projects = [
   { title: "Roti Naan Wala", type: "Food delivery", text: "Rotinaanwala is all about bringing together the flavours of traditional desi cooking in one place. Our menu features a variety of Pakistani favourites, from hearty meat curries and vegetable dishes to freshly prepared breads, rice dishes, breakfast classics and traditional sweets.", tech: ["Wordpress", "Woo-Commerce"],
     image: rotinaan, link: "https://rotinaanwala.co.uk/" },
   { title: "Ozee Migration", type: "Migration Servives", text: "Discover excellence with Ozee Migration, Adelaide’s top migration agent. Our team of skilled migration professionals and registered migration agents is committed to providing reliable guidance and personalised support throughout your Australian immigration journey.", tech: ["Wordpress", "Responsive", "HTML"],
-    image: ozeemigration, link: "https://example.com/finview" },
+    image: ozeemigration, link: "https://ozeemigration.com.au/" },
 ];
 
 export default function Projects() {
@@ -34,74 +34,50 @@ export default function Projects() {
       <div className="mt-8 md:mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((p, i) => (
           <motion.article
-            key={p.title}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: (i % 3) * 0.1 }}
-            className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition-colors hover:border-accent/50"
-          >
-            <div className="aspect-[16/10] overflow-hidden">
+  key={p.title}
+  initial={{ opacity: 0, y: 30 }}
+  whileInView={{ opacity: 1, y: 0, transition: { delay: (i % 3) * 0.1 } }}
+  viewport={{ once: true }}
+  whileHover={{ y: -8 }}
+  className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition-colors duration-300 hover:border-accent/60"
+>
+  {/* Makes the whole card clickable */}
   <a
     href={p.link}
     target="_blank"
     rel="noopener noreferrer"
-    aria-label={`Visit ${p.title} website`}
-  >
+    aria-label={`View ${p.title} website`}
+    className="absolute inset-0 z-10 rounded-2xl"
+  />
+
+  <div className="relative aspect-[16/10] overflow-hidden">
     <img
       src={p.image}
       alt={`${p.title} preview`}
       loading="lazy"
-      className="h-full w-full object-cover object-left transition duration-500 group-hover:scale-105"
+      className="h-full w-full object-cover object-left transition duration-700 group-hover:scale-110 group-hover:blur-[2px]"
     />
-  </a>
-</div>
 
-            <div className="flex flex-1 flex-col p-6">
-              <p className="font-mono text-xs text-accent">{p.type}</p>
-              <h3 className="mt-2 text-xl font-semibold">{p.title}</h3>
-              <p className="mt-2 text-sm text-muted">{p.text}</p>
+    <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-300 group-hover:bg-black/60 group-focus-within:bg-black/60">
+      <span className="flex translate-y-6 items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-bg opacity-0 shadow-xl transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
+        View Project
+        <span aria-hidden="true" className="transition-transform duration-300 group-hover:rotate-45">↗</span>
+      </span>
+    </div>
+  </div>
 
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {p.tech.map((t) => (
-                  <li key={t} className="rounded border border-white/10 px-2 py-0.5 text-[10px] text-muted">{t}</li>
-                ))}
-              </ul>
+  <div className="flex flex-1 flex-col p-6">
+    <p className="font-mono text-xs text-accent">{p.type}</p>
+    <h3 className="mt-2 text-xl font-semibold">{p.title}</h3>
+    <p className="mt-2 text-sm text-muted">{p.text}</p>
 
-              <a
-  href={p.link}
-  target="_blank"
-  rel="noopener noreferrer"
-  className="mt-auto pt-6 inline-flex items-center gap-1 text-sm font-semibold text-accent transition-all duration-300 hover:gap-3 group/link"
->
-  <span className="relative">
-    View Project
-    <span className="absolute -bottom-1 left-0 h-px w-0 bg-current transition-all duration-300 group-hover/link:w-full" />
-  </span>
-
-  <motion.span
-    className="inline-flex"
-    whileHover={{ x: 3, y: -3 }}
-    transition={{ type: "spring", stiffness: 300, damping: 15 }}
-  >
-    <svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="16"
-  height="16"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  strokeWidth="2"
-  strokeLinecap="round"
-  strokeLinejoin="round"
->
-  <path d="M7 17 17 7" />
-  <path d="M7 7h10v10" />
-</svg>
-  </motion.span>
-</a>
-            </div>
-          </motion.article>
+    <ul className="mt-auto flex flex-wrap gap-2 pt-4">
+      {p.tech.map((t) => (
+        <li key={t} className="rounded border border-white/10 px-2 py-0.5 text-[10px] text-muted">{t}</li>
+      ))}
+    </ul>
+  </div>
+</motion.article>
         ))}
       </div>
     </section>
