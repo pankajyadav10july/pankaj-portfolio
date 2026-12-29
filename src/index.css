@@ -4,7 +4,7 @@
   --color-bg: #09090b;
   --color-text: #e4e4e7;
   --color-muted: #a1a1aa;
-  --color-accent: #10b981;
+  --color-accent: #a78bfa;
   --font-sans: "Plus Jakarta Sans", sans-serif;
   --font-mono: "Plus Jakarta Sans", sans-serif;
 }
@@ -29,3 +29,64 @@ body { background: var(--color-bg); color: var(--color-text); }
   --color-accent: #047857;
   --color-white: #000;
 }
+
+.custom-cursor,
+.custom-cursor * { cursor: none !important; }
+
+.custom-cursor a,
+.custom-cursor a *,
+.custom-cursor button,
+.custom-cursor button * { cursor: pointer !important; }
+
+.custom-cursor input { cursor: text !important; }
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.running-border { position: relative; }
+
+.running-border::before {
+  content: "";
+  position: absolute;
+  inset: 0px;
+  border-radius: inherit;
+  padding: 1px; /* border thickness */
+  background: conic-gradient(from var(--angle), transparent 95%, var(--color-accent), transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+  animation: run-border 8s linear var(--delay, 0s) infinite;
+}
+
+@keyframes run-border { to { --angle: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .running-border::before { animation: none; }
+}
+
+
+.beam { position: absolute; animation: linear infinite backwards; }
+
+.beam-v {
+  width: 1px;
+  height: 60px;
+  opacity: 0.2;
+  background: linear-gradient(transparent, var(--color-accent));
+  animation-name: beam-down;
+}
+
+.beam-h {
+  width: 140px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-accent));
+  animation-name: beam-right;
+}
+
+@keyframes beam-down { from { top: -60px; } to { top: 100%; } }
+@keyframes beam-right { from { left: -140px; } to { left: 100%; } }
+
+@media (prefers-reduced-motion: reduce) { .beam { display: none; } }

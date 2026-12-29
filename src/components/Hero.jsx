@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, MotionConfig, useScroll, useTransform } from "motion/react";
+import GridBeams from "./GridBeams";
 
 const code = 'const dev = { stack: "full", focus: "craft" }';
 const tech = ["Wordpress", "React", "Next.js", "Bootstrap", "Tailwind"];
@@ -45,7 +46,8 @@ export default function Hero() {
   return (
     <MotionConfig reducedMotion="user">
       <section ref={heroRef} id="home" className="relative flex min-h-screen flex-col overflow-hidden">
-        <div className="grid-bg absolute inset-0" />
+        <div className="grid-bg absolute inset-0" />        
+        <GridBeams />
         <div className="absolute left-1/2 top-1/4 h-96 w-96 -translate-x-1/2 rounded-full bg-accent/20 blur-[120px]" />
 
         <motion.div
@@ -62,13 +64,13 @@ export default function Hero() {
           </motion.p>
 
           <motion.h1 {...rise(0.1)} className="mt-8 max-w-4xl text-5xl font-bold tracking-tight md:text-8xl">
-            I craft digital experiences
+            I build websites that make an impact.
           </motion.h1>
 
           <p className="mt-6 min-h-6 font-mono text-sm text-accent">{code.slice(0, count)}▍</p>
 
           <motion.p {...rise(0.2)} className="mt-4 max-w-xl text-muted">
-            Hi, I'm Pankaj Yadav. I build fast, accessible and good-looking web apps.
+            Hi, I'm Pankaj Yadav. I craft modern websites that look great, work beautifully and perform fast.
           </motion.p>
 
           <motion.div {...rise(0.3)} className="mt-8 flex gap-4">

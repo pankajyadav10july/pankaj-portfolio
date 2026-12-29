@@ -12,7 +12,7 @@ const items = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="mx-auto max-w-4xl px-6 py-28 text-center">
+    <section id="contact" className="mx-auto max-w-4xl px-6 py-20 text-center">
       <p className="font-mono text-sm text-accent">Get in touch</p>
       <h2 className="mt-3 text-4xl font-bold md:text-5xl">Let's work together</h2>
       <p className="mx-auto mt-4 max-w-xl text-muted">

@@ -39,7 +39,8 @@ export default function Experience() {
               initial={{ opacity: 0, x: i % 2 ? 40 : -40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-80px" }}
-              className={`rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-colors hover:border-accent/50 ${i % 2 ? "md:col-start-2" : ""}`}
+              style={{ "--delay": `${i * -2.3}s` }}
+              className={`running-border rounded-2xl border border-white/10 bg-white/[0.03] p-6 ${i % 2 ? "md:col-start-2" : ""}`}
             >
               <p className="font-mono text-[10px] text-accent uppercase font-semibold">{job.period}</p>
               <h3 className="mt-2 text-xl font-semibold">{job.role}</h3>
