@@ -23,11 +23,34 @@ body { background: var(--color-bg); color: var(--color-text); }
 @media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
 
 :root[data-theme="light"] {
-  --color-bg: #fafafa;
-  --color-text: #18181b;
-  --color-muted: #52525b;
-  --color-accent: #047857;
-  --color-white: #000;
+  --color-bg: #f8f8fc;
+  --color-text: #171528;
+  --color-muted: #575370;
+  --color-accent: #6d28d9;
+  --color-white: #1e1b4b; /* gives soft indigo borders */
+}
+
+/* Soft colour washes behind the page */
+:root[data-theme="light"] body {
+  background:
+    radial-gradient(60vw 50vh at 0% 0%, color-mix(in srgb, var(--color-accent) 16%, transparent), transparent),
+    radial-gradient(50vw 50vh at 100% 25%, rgb(56 189 248 / .14), transparent),
+    radial-gradient(60vw 60vh at 50% 100%, rgb(244 114 182 / .12), transparent),
+    var(--color-bg);
+  background-attachment: fixed;
+}
+
+/* White cards with a tinted shadow */
+:root[data-theme="light"] :is(article, #about dl > div, #contact .group) {
+  background-color: #fff;
+  /* box-shadow: 0 12px 32px -16px color-mix(in srgb, var(--color-accent) 35%, transparent); */
+}
+
+/* Slightly stronger grid lines */
+:root[data-theme="light"] .grid-bg {
+  background-image:
+    linear-gradient(rgb(30 27 75 / .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(30 27 75 / .07) 1px, transparent 1px);
 }
 
 .custom-cursor,
